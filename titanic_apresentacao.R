@@ -100,3 +100,41 @@ text(personagens$Age, plogis(eta), rownames(personagens), pos = 4, font = 2)
 legend("topright", bty = "n", cex = 0.75,
        legend = c("1a classe", "2a classe", "3a classe", "mulheres", "homens"),
        col = c(cores, "black", "black"), lwd = 3, lty = c(1, 1, 1, 1, 2))
+
+# ---- Bloco 11: Parte B - estatisticas descritivas e testes de hipotese ----
+# Idade original (antes do preenchimento das idades faltantes no Bloco 2)
+idade <- read.csv("train.csv")$Age
+
+# Estatisticas descritivas da idade e da tarifa
+mean(idade, na.rm = TRUE)                  # media
+median(idade, na.rm = TRUE)                # mediana
+sd(idade, na.rm = TRUE)                    # desvio-padrao
+summary(idade)                             # minimo, quartis, maximo e NAs
+mean(dados$Fare); median(dados$Fare); sd(dados$Fare)
+
+# Media da idade e da tarifa por grupo (morreu x sobreviveu)
+tapply(idade, dados$Survived, mean, na.rm = TRUE)
+tapply(dados$Fare, dados$Survived, median)
+
+# Graficos
+hist(idade, breaks = 20, col = "#abd9e9", border = "white",
+     main = "Distribuicao da idade dos passageiros",
+     xlab = "Idade (anos)", ylab = "Frequencia")
+abline(v = mean(idade, na.rm = TRUE), col = "red", lwd = 2)
+abline(v = median(idade, na.rm = TRUE), col = "blue", lwd = 2, lty = 2)
+legend("topright", bty = "n", lwd = 2, lty = c(1, 2), col = c("red", "blue"),
+       legend = c("media", "mediana"))
+
+barplot(prop.table(table(dados$Survived, dados$Sex), 2),
+        col = c("#fdae61", "#abd9e9"), names.arg = c("Mulheres", "Homens"),
+        ylab = "Proporcao", main = "Sobrevivencia por sexo", ylim = c(0, 1.2),
+        legend.text = c("Morreu", "Sobreviveu"),
+        args.legend = list(x = "top", horiz = TRUE, bty = "n"))
+
+# Testes de hipotese (nivel de significancia de 5%)
+# Teste qui-quadrado: H0 = sobrevivencia independe do sexo
+chisq.test(table(dados$Sex, dados$Survived))
+# Teste qui-quadrado: H0 = sobrevivencia independe da classe
+chisq.test(table(dados$Pclass, dados$Survived))
+# Teste t: H0 = idade media igual entre quem morreu e quem sobreviveu
+t.test(idade ~ dados$Survived)
