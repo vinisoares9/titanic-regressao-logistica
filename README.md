@@ -8,7 +8,7 @@ Projeto final da disciplina **Análise Estatística de Dados (2/2026)**, com o P
 
 Descobrir quais características dos passageiros do Titanic aumentaram ou diminuíram a chance de sobreviver ao naufrágio e estimar essa chance para passageiros específicos. A técnica usada é a **regressão logística**.
 
-O projeto parte de um exercício do livro *Statistics and Data Analysis for Financial Engineering* (Ruppert & Matteson, Seção 11.12.3). O livro usa regressão logística para prever se uma casa tem ar-condicionado, e aqui o mesmo método é aplicado a dados reais do Kaggle.
+O projeto foi inspirado em um exercício do livro *Statistics and Data Analysis for Financial Engineering* (Ruppert & Matteson, Seção 11.12.3), feito em sala, em que usei regressão logística para prever se uma casa tem ar-condicionado, e aqui o mesmo método é aplicado a dados reais do Kaggle.
 
 ## Dados
 
