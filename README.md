@@ -21,7 +21,7 @@ O projeto foi inspirado em um exercício do livro *Statistics and Data Analysis 
 
 | Arquivo | Conteúdo |
 |---|---|
-| `titanic_apresentacao.R` | Script com toda a análise, dividido em 10 blocos |
+| `titanic_apresentacao.R` | Script com toda a análise, dividido em 11 blocos |
 | `train.csv` | Dados originais do Kaggle |
 | `figuras/` | Gráficos gerados pelo script |
 
@@ -48,8 +48,36 @@ O projeto foi inspirado em um exercício do livro *Statistics and Data Analysis 
 | 8 | Probabilidade de sobrevivência de Jack e Rose, do filme *Titanic* |
 | 9 | Matriz de confusão, taxa de acerto e boxplot |
 | 10 | Curvas de probabilidade por idade, sexo e classe |
+| 11 | Estatísticas descritivas (média, mediana, desvio-padrão), histograma, gráfico de barras e testes de hipótese (qui-quadrado e teste t) |
 
-## Principais resultados
+## Estatísticas descritivas
+
+As estatísticas da idade usam os valores originais, sem as 177 idades preenchidas na preparação dos dados.
+
+| Variável | Média | Mediana | Desvio-padrão | Mínimo | Máximo |
+|---|---|---|---|---|---|
+| Idade (anos) | 29,7 | 28,0 | 14,5 | 0,42 | 80 |
+| Tarifa | 32,2 | 14,5 | 49,7 | 0 | 512,3 |
+
+Na tarifa, a média é mais que o dobro da mediana, porque poucas passagens de 1ª classe muito caras puxam a média para cima. Quem sobreviveu tinha idade média de 28,3 anos, contra 30,6 de quem morreu. A tarifa mediana de quem sobreviveu foi 26,0, contra 10,5 de quem morreu.
+
+![Histograma da idade](figuras/histograma_idade.png)
+
+![Sobrevivência por sexo](figuras/sobrevivencia_sexo.png)
+
+## Testes de hipótese
+
+Todos os testes usam nível de significância de 5%.
+
+| Teste | Hipótese nula (H0) | Estatística | p-valor | Decisão |
+|---|---|---|---|---|
+| Qui-quadrado: sexo × sobrevivência | Sobrevivência independe do sexo | χ² = 260,7 | < 0,001 | Rejeita H0 |
+| Qui-quadrado: classe × sobrevivência | Sobrevivência independe da classe | χ² = 102,9 | < 0,001 | Rejeita H0 |
+| Teste t: idade × sobrevivência | Idade média igual nos dois grupos | t = 2,05 | 0,041 | Rejeita H0 |
+
+A sobrevivência dependeu do sexo e da classe. Quem sobreviveu era, em média, um pouco mais jovem, mas o p-valor de 0,041 indica uma evidência mais fraca que a dos outros dois testes.
+
+## Principais resultados do modelo
 
 - **Primeiro olhar:** sobreviveram 74% das mulheres e 19% dos homens; 63% da 1ª classe, 47% da 2ª e 24% da 3ª.
 - **Modelo final:** o `stepAIC` removeu `Parch`, `Fare` e `Embarked`, e o AIC caiu de 800,8 para 797,5. Ficaram classe, sexo, idade e `SibSp`, todas com p-valor < 0,001.
