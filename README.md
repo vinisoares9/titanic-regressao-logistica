@@ -1,6 +1,6 @@
 # Quem sobreviveu ao Titanic? Regressão logística em R
 
-Projeto final da disciplina **Análise Estatística de Dados (2/2026)**
+Projeto final da disciplina **Análise Estatística de Dados**
 
 ## Objetivo
 
