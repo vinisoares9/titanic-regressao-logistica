@@ -1,8 +1,6 @@
 # Quem sobreviveu ao Titanic? Regressão logística em R
 
-Projeto final da disciplina **Análise Estatística de Dados (2/2026)**, com o Prof. Dr. Felipe Batista da Silva.
-
-**Aluno:** Vinícius Ribeiro Soares (RA 22511225)
+Projeto final da disciplina **Análise Estatística de Dados (2/2026)**
 
 ## Objetivo
 
